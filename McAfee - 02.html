@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>McAfee Invoice</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+            color: #2e2e2e;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            border: 1px solid #ddd;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header .logo {
+            font-size: 38px;
+            font-weight: 700;
+            color: #c01616;
+            user-select: none;
+        }
+
+        .header .invoice-label {
+            text-align: right;
+            font-size: 15px;
+            color: #4a4a4a;
+            line-height: 1.4;
+        }
+
+        .divider {
+            height: 5px;
+            background: #c01616;
+            border-radius: 4px;
+            margin: 20px 0 30px 0;
+        }
+
+        .content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #3a3a3a;
+            margin-bottom: 40px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #1c1c1c;
+        }
+
+        .content p {
+            margin: 12px 0;
+        }
+
+        .content strong {
+            color: #111111;
+        }
+
+        .contact {
+            color: #c01616;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 45px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table th,
+        .table td {
+            padding: 14px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 15px;
+            background-clip: padding-box;
+        }
+
+        .table th {
+            background: #f7f7f7;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .table tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        .table .total {
+            font-weight: 900;
+            background: #fff4f4;
+            font-size: 17px;
+            color: #b22222;
+        }
+
+        .support {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #c01616;
+            margin-bottom: 35px;
+            user-select: none;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.6;
+            max-width: 750px;
+            margin: 0 auto 10px auto;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 620px) {
+            .container {
+                padding: 20px 18px;
+                margin: 20px 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .header .invoice-label {
+                text-align: left;
+            }
+
+            .table th,
+            .table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .content {
+                font-size: 14px;
+            }
+
+            .support {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">McAfee</div>
+            <div class="invoice-label">
+                <p>Invoice No: <strong>#RANDOM#</strong><br>Date: <strong>#DATE#</strong></p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="content">
+            <h2>Invoice To: #EMAIL#</h2>
+            <p>Dear User <strong>#NAME#</strong>,</p>
+            <p><strong>{header}</strong></p>
+            <p>If you believe this transaction is unauthorized, please contact our support immediately at <span class="contact">+1 (856) 283-7176</span>.</p>
+            <p><strong>Note:</strong> {note}</p>
+        </div>
+
+        <table class="table" role="table" aria-label="Invoice details">
+            <thead>
+                <tr>
+                    <th>Item Description</th>
+                    <th>Price</th>
+                    <th>Qty.</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Secure</td>
+                    <td>{amount}</td>
+                    <td>1 (1 year)</td>
+                    <td>{amount}</td>
+                </tr>
+                <tr class="total">
+                    <td colspan="3" style="text-align: right;">Total:</td>
+                    <td>{amount}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="support">
+            For Support: +1 (856) 283-7176 (Toll Free)
+        </div>
+
+        <div class="footer">
+            <p><strong>Terms and Conditions:</strong> {terms}</p>
+            <p>Please do not reply to this automated email.</p>
+        </div>
+    </div>
+</body>
+
+</html>
